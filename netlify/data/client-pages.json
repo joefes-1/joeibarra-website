@@ -1,6 +1,52 @@
 {
  "pages": [
   {
+   "page": "bryan-rodriguez-tour",
+   "path": "/homes/bryan-rodriguez-tour",
+   "mode": "tour",
+   "client": "Bryan",
+   "fubId": 8305,
+   "title": "Here's the plan for today",
+   "created": "2026-12-02",
+   "date": "2026-12-02",
+   "lastAdded": null,
+   "expires": "2026-12-05",
+   "listings": [
+    {
+     "id": "IG26215585",
+     "address": "13656 Red Hill Ave",
+     "city": "Tustin, CA 92780",
+     "price": 613800,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/585/IG26215585_0.jpg",
+     "added": null,
+     "time": "12:30"
+    }
+   ]
+  },
+  {
+   "page": "bryan-rodriguez",
+   "path": "/homes/bryan-rodriguez",
+   "mode": "showcase",
+   "client": "Bryan",
+   "fubId": 8305,
+   "title": "Homes worth a look",
+   "created": "2026-12-02",
+   "date": null,
+   "lastAdded": null,
+   "expires": "2027-01-01",
+   "listings": [
+    {
+     "id": "IG26215585",
+     "address": "13656 Red Hill Ave",
+     "city": "Tustin, CA 92780",
+     "price": 613800,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/585/IG26215585_0.jpg",
+     "added": null,
+     "time": null
+    }
+   ]
+  },
+  {
    "page": "dolce-ibarra-tour",
    "path": "/homes/dolce-ibarra-tour",
    "mode": "tour",
