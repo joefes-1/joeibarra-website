@@ -43,6 +43,51 @@
      "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/585/IG26215585_0.jpg",
      "added": null,
      "time": null
+    },
+    {
+     "id": "PW26187662",
+     "address": "3661 S Bear St, Unit G",
+     "city": "Santa Ana, CA 92704",
+     "price": 599000,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/662/PW26187662_0.jpg",
+     "added": null,
+     "time": null
+    },
+    {
+     "id": "PW26226105",
+     "address": "3620 S Main St, Unit C41",
+     "city": "Santa Ana, CA 92707",
+     "price": 599900,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/105/PW26226105_0.jpg",
+     "added": null,
+     "time": null
+    },
+    {
+     "id": "PW26175041",
+     "address": "2504 W MacArthur Blvd, Unit I",
+     "city": "Santa Ana, CA 92704",
+     "price": 649000,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/041/PW26175041_0.jpg",
+     "added": null,
+     "time": null
+    },
+    {
+     "id": "PW26165003",
+     "address": "1722 Mitchell Ave, Unit 36",
+     "city": "Tustin, CA 92780",
+     "price": 625000,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/003/PW26165003_0.jpg",
+     "added": null,
+     "time": null
+    },
+    {
+     "id": "PW26207037",
+     "address": "12700 Newport Ave, Unit 46",
+     "city": "Tustin, CA 92780",
+     "price": 589000,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/037/PW26207037_0.jpg",
+     "added": null,
+     "time": null
     }
    ]
   },
