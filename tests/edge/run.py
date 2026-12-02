@@ -266,14 +266,11 @@ async def showcase(browser, base):
     check('this page has expired' not in await text(p), '...and still live at 11:59pm Nov 14')
     await p.context.close()
 
-    print('Zillow-heart tip')
-    for name, want in [('tst-names', True), ('tst-nofub', False), ('tst-tour-one', False)]:
+    print('Zillow-heart tip (removed)')
+    for name in ['tst-names', 'tst-nofub', 'tst-tour-one', 'tst-fubstr']:
         p = await open_page(browser, base, name)
-        check((await p.locator('.zillow-tip').count() == 1) == want, f'{name}: Zillow tip {want}')
+        check(await p.locator('.zillow-tip').count() == 0, f'{name}: no Zillow tip')
         await p.context.close()
-    p = await open_page(browser, base, 'tst-fubstr')
-    bug(await p.locator('.zillow-tip').count() == 0, 'fubId as a string shows the Zillow-heart tip, but the directory drops the id, so saves/notes never sync to FUB')
-    await p.context.close()
 
 
 # ---------------------------------------------------------------- removal timing
