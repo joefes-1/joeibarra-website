@@ -32,9 +32,81 @@
    "title": "Homes worth a look",
    "created": "2026-12-02",
    "date": null,
-   "lastAdded": null,
+   "lastAdded": "2026-12-02T16:30",
    "expires": "2027-01-01",
    "listings": [
+    {
+     "id": "OC26165279",
+     "address": "2960 Champion Way, Unit 709",
+     "city": "Tustin, CA 92782",
+     "price": 779999,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/279/OC26165279_0.jpg",
+     "added": "2026-12-02T16:30",
+     "time": null
+    },
+    {
+     "id": "OC26189198",
+     "address": "1120 Sandi",
+     "city": "Costa Mesa, CA 92627",
+     "price": 789000,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/198/OC26189198_0.jpg",
+     "added": "2026-12-02T16:30",
+     "time": null
+    },
+    {
+     "id": "PW26233335",
+     "address": "13448 Verona",
+     "city": "Tustin, CA 92782",
+     "price": 745000,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/335/PW26233335_0.jpg",
+     "added": "2026-12-02T16:30",
+     "time": null
+    },
+    {
+     "id": "V1-39482",
+     "address": "3410 Meadow Brook, Unit 29",
+     "city": "Costa Mesa, CA 92626",
+     "price": 750000,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/482/V1-39482_0.jpg",
+     "added": "2026-12-02T16:30",
+     "time": null
+    },
+    {
+     "id": "26915837",
+     "address": "14647 Red Hill Ave",
+     "city": "Tustin, CA 92780",
+     "price": 719900,
+     "photo": "https://media.crmls.org/mediaz/5fbd5b1f-fea2-46bd-b9ed-7e7e7c247135.jpg",
+     "added": "2026-12-02T16:30",
+     "time": null
+    },
+    {
+     "id": "PW26196032",
+     "address": "3010 Bradford Pl, Unit D",
+     "city": "Santa Ana, CA 92707",
+     "price": 670000,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/032/PW26196032_0.jpg",
+     "added": "2026-12-02T16:30",
+     "time": null
+    },
+    {
+     "id": "OC26234588",
+     "address": "1630 Iowa St, Unit D",
+     "city": "Costa Mesa, CA 92626",
+     "price": 690000,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/588/OC26234588_0.jpg",
+     "added": "2026-12-02T16:30",
+     "time": null
+    },
+    {
+     "id": "NP26244047",
+     "address": "1955 Anaheim Ave, Unit A3",
+     "city": "Costa Mesa, CA 92627",
+     "price": 824900,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/047/NP26244047_0.jpg",
+     "added": "2026-12-02T16:30",
+     "time": null
+    },
     {
      "id": "IG26215585",
      "address": "13656 Red Hill Ave",
