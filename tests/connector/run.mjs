@@ -32,7 +32,8 @@ globalThis.fetch = async (url, init = {}) => {
     return J({ _metadata: { total: all.length }, people: all.slice(off, off + lim) })
   }
   if (p === '/people' && method === 'GET') return J({ _metadata: { total: 1 }, people: [{ id: 42, name: 'Dolce Ibarra', stage: 'Active Client', emails: [{ value: 'd@x.com' }], phones: [{ value: '555' }], lastActivity: '2026-10-20 10:00:00' }] })
-  if (p === '/people/42') return J({ id: 42, name: 'Dolce Ibarra', emails: [{ value: 'd@x.com' }] })
+  if (p === '/people/42' && method === 'PUT') { const b = JSON.parse(init.body); return J({ id: 42, name: 'Dolce Ibarra', stage: b.stage ?? 'Lead', tags: b.tags ?? ['Zillow', 'Buyer'], background: b.background ?? 'Old bg' }) }
+  if (p === '/people/42') return J({ id: 42, name: 'Dolce Ibarra', stage: 'Lead', tags: ['Zillow', 'Buyer'], background: 'Old bg', emails: [{ value: 'd@x.com' }] })
   if (p === '/events') return J({ events: [{ created: '2026-10-19', type: 'Saved Property', property: { street: '1215 Vassar Ln', city: 'Walnut', state: 'CA', code: '91789', mlsNumber: 'CV26223436', price: 1070000, url: 'https://x/listing/1' } }] })
   if (p === '/textMessages') return J({ textmessages: [{ created: '2026-10-18', isIncoming: false, message: 'Check this one https://www.zillow.com/homedetails/20774-Timberline-Ln/123_zpid/' }] })
   if (p === '/notes' && method === 'GET') return J({ notes: [] })
@@ -116,8 +117,9 @@ x = await rpc('tools/list', {}, tok2.access_token, { origin: 'https://evil.examp
 check(x.status === 403, 'other-site browser origin refused')
 x = await rpc('tools/list')
 const tools = x.body.result.tools
-check(tools.length === 11 && tools.every((t) => t.inputSchema && t.annotations && !('run' in t)), 'tools/list returns 11 tools with schemas + annotations')
-check(tools.filter((t) => !t.annotations.readOnlyHint).map((t) => t.name).sort().join() === 'add_note,clear_page_request,create_appointment,create_task', 'only add_note/create_appointment/create_task (+ clearing a site page request) write')
+check(tools.length === 12 && tools.every((t) => t.inputSchema && t.annotations && !('run' in t)), 'tools/list returns 12 tools with schemas + annotations')
+check(tools.filter((t) => !t.annotations.readOnlyHint).map((t) => t.name).sort().join() === 'add_note,clear_page_request,create_appointment,create_task,update_contact', 'only add/update tools (+ clearing a site page request) write')
+check(tools.every((t) => !t.annotations.destructiveHint), 'no destructive tools')
 x = await rpc('tools/list', {}, 'not-a-token')
 check(x.status === 401, 'bad token -> 401')
 
@@ -143,7 +145,26 @@ x = await rpc('tools/call', { name: 'create_task', arguments: { personId: 42, na
 check(calls.at(-1).body.dueDate === '2026-10-23' && calls.at(-1).body.assignedUserId === 7, 'task assigned to Joseph with a due date')
 x = await rpc('tools/call', { name: 'add_note', arguments: { personId: 'abc', body: 'x' } })
 check(x.body.result.isError, 'bad input comes back as a tool error, not a crash')
-check(calls.every((c) => c.method === 'GET' || c.method === 'POST'), 'connector never edits or deletes in FUB (no PUT/DELETE)')
+check(calls.every((c) => c.method === 'GET' || c.method === 'POST'), 'add tools never edit or delete in FUB (no PUT/DELETE)')
+
+// update_contact
+const puts = () => calls.filter((c) => c.method === 'PUT')
+calls.length = 0
+x = await rpc('tools/call', { name: 'update_contact', arguments: { personId: 42, stage: 'trash' } })
+check(!x.body.result.isError && puts().length === 1 && puts()[0].path === '/v1/people/42' && JSON.stringify(puts()[0].body) === '{"stage":"Trash"}', 'stage change sends only the stage, matched to his real stage name')
+x = await rpc('tools/call', { name: 'update_contact', arguments: { personId: 42, stage: 'Made Up' } })
+check(x.body.result.isError && /Active Client/.test(x.body.result.content[0].text) && puts().length === 1, 'unknown stage refused with the options, nothing sent')
+calls.length = 0
+x = await rpc('tools/call', { name: 'update_contact', arguments: { personId: 42, addTags: ['Seller', 'buyer'], removeTags: ['ZILLOW'] } })
+check(JSON.stringify(puts()[0].body.tags) === '["Buyer","Seller"]', 'tags: removes case-insensitively, adds without duplicates, keeps the rest')
+calls.length = 0
+x = await rpc('tools/call', { name: 'update_contact', arguments: { personId: 42, background: 'Buying with girlfriend Q1' } })
+check(puts()[0].body.background === 'Old bg\n\nBuying with girlfriend Q1' && !('tags' in puts()[0].body) && !('stage' in puts()[0].body), 'Background appends by default and nothing else changes')
+x = await rpc('tools/call', { name: 'update_contact', arguments: { personId: 42, background: 'New', backgroundMode: 'replace' } })
+check(puts()[1].body.background === 'New' && JSON.parse(x.body.result.content[0].text).before.background === 'Old bg', 'replace mode overwrites and reports what was there')
+x = await rpc('tools/call', { name: 'update_contact', arguments: { personId: 42 } })
+check(x.body.result.isError && puts().length === 2, 'nothing to change: error, no PUT')
+check(calls.every((c) => c.method !== 'DELETE' && (c.method !== 'PUT' || c.path === '/v1/people/42')), 'only update_contact PUTs, never DELETE')
 ENV.FUB_API_KEY = ''
 x = await rpc('tools/call', { name: 'find_contacts', arguments: { name: 'x' } })
 check(x.body.result.isError && /FUB_API_KEY/.test(x.body.result.content[0].text), 'missing API key explains what to do')

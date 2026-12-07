@@ -1,6 +1,6 @@
 // Follow Up Boss tools for Joseph's Claude connector (/mcp).
-// Rule of thumb Joseph chose: read anything; ADD notes, appointments and tasks; never edit, delete,
-// or send texts/emails. There is deliberately no tool that does PUT/DELETE or messaging.
+// Rule of thumb Joseph chose: read anything; ADD notes, appointments and tasks; update a contact's stage,
+// tags and Background (update_contact, the only PUT); never delete or send texts/emails.
 // API: https://api.followupboss.com/v1, HTTP Basic with the key as the username (FUB_API_KEY in Netlify).
 // Optional FUB_SYSTEM / FUB_SYSTEM_KEY (registered system) double FUB's rate limits.
 
@@ -144,7 +144,7 @@ export const TOOLS: Tool[] = [
       ])
       const p = person?.person || person
       return {
-        contact: { ...slimPerson(p), addresses: p?.addresses, collaborators: p?.collaborators },
+        contact: { ...slimPerson(p), background: p?.background || "", addresses: p?.addresses, collaborators: p?.collaborators },
         notes: (notes?.notes || []).map((n: any) => ({ created: n.created, by: n.createdBy, subject: n.subject, body: String(n.body || "").slice(0, 800) })),
         calls: (calls?.calls || []).map((c: any) => ({ created: c.created, incoming: c.isIncoming, duration: c.duration, outcome: c.outcome, note: c.note })),
         texts: (texts?.textmessages || texts?.textMessages || []).map((t: any) => ({ created: t.created, incoming: t.isIncoming, message: t.message })),
@@ -262,6 +262,50 @@ export const TOOLS: Tool[] = [
       const when = /^\d{4}-\d\d-\d\d$/.test(due) ? { dueDate: due } : { dueDateTime: fubUtc(parseWhen(due, "due")) }
       const t = await fub("/tasks", { method: "POST", body: { personId, name, type: a.type || "Follow Up", assignedUserId: u.id, ...when } })
       return { created: true, taskId: t?.id, personId, name, ...when }
+    },
+  },
+  {
+    name: "update_contact", title: "Update stage, tags or Background", annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    description: "Change one contact's stage, add or remove tags, or update the Background field (who they are, situation, goals). " +
+      "Only the fields you pass change. Background is appended under what's already there unless backgroundMode is \"replace\". Never deletes the contact.",
+    inputSchema: obj({
+      personId: { type: "integer" },
+      stage: { type: "string", description: "Must match one of Joseph's Follow Up Boss stages, e.g. Nurture, Trash" },
+      addTags: { type: "array", items: { type: "string", maxLength: 100 }, maxItems: 20 },
+      removeTags: { type: "array", items: { type: "string", maxLength: 100 }, maxItems: 20 },
+      background: { type: "string", maxLength: 5000 },
+      backgroundMode: { type: "string", enum: ["append", "replace"], default: "append" },
+    }, ["personId"]),
+    run: async (a) => {
+      const id = int(a.personId, "personId")
+      const addTags = (a.addTags || []).map((t: unknown) => String(t).trim()).filter(Boolean)
+      const removeTags = (a.removeTags || []).map((t: unknown) => String(t).trim().toLowerCase()).filter(Boolean)
+      const bg = a.background === undefined ? undefined : String(a.background).trim()
+      if (!a.stage && !addTags.length && !removeTags.length && !bg) throw new ToolError("Nothing to change: give stage, addTags, removeTags or background.")
+      const cur = await fub(`/people/${id}`, { query: { fields: "allFields" } })
+      const p = cur?.person || cur
+      const body: Record<string, unknown> = {}, before: Record<string, unknown> = {}
+      if (a.stage) {
+        const st = await fub("/stages", { query: { limit: 100 } })
+        const names: string[] = (st?.stages || []).map((s: any) => s.name)
+        const match = names.find((n) => n.toLowerCase() === String(a.stage).trim().toLowerCase())
+        if (!match) throw new ToolError(`"${a.stage}" isn't one of your stages. Options: ${names.join(", ")}`)
+        before.stage = p?.stage; body.stage = match
+      }
+      if (addTags.length || removeTags.length) {
+        const tags: string[] = (p?.tags || []).filter((t: string) => !removeTags.includes(t.toLowerCase()))
+        for (const t of addTags) if (!tags.some((x) => x.toLowerCase() === t.toLowerCase())) tags.push(t)
+        before.tags = p?.tags || []; body.tags = tags
+      }
+      if (bg) {
+        const old = String(p?.background || "").trim()
+        before.background = old
+        body.background = a.backgroundMode === "replace" || !old ? bg : old + "\n\n" + bg
+      }
+      const u = await fub(`/people/${id}`, { method: "PUT", body })
+      const after = u?.person || u
+      return { updated: true, personId: id, name: after?.name ?? p?.name, before,
+        after: { stage: after?.stage ?? body.stage, tags: after?.tags ?? body.tags, background: after?.background ?? body.background } }
     },
   },
   // Joseph's "Make client page" requests from the Leads tab on /admin (stored on his site, not in FUB)

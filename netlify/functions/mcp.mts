@@ -1,6 +1,6 @@
 // Joseph's private Claude connector: Follow Up Boss tools over MCP (Streamable HTTP, stateless JSON).
 // Claude signs in through /oauth/* with Joseph's admin password; every request here needs that token.
-// Tools live in netlify/lib/fub-tools.ts (read anything; add notes, appointments and tasks; nothing else).
+// Tools live in netlify/lib/fub-tools.ts (read anything; add notes, appointments and tasks; update stage/tags/Background).
 import type { Config } from "@netlify/functions"
 import { authorized, origin } from "../lib/connector-auth.ts"
 import { TOOLS, runTool } from "../lib/fub-tools.ts"
@@ -21,9 +21,10 @@ async function handle(msg: Rpc) {
       return ok({
         protocolVersion: PROTOCOL_VERSIONS.includes(asked) ? asked : PROTOCOL_VERSIONS[0],
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: "joeibarra-fub", title: "Joseph Ibarra · Follow Up Boss", version: "1.0.0" },
+        serverInfo: { name: "joeibarra-fub", title: "Joseph Ibarra · Follow Up Boss", version: "1.1.0" },
         instructions: "Joseph Ibarra's Follow Up Boss CRM. Look people up with find_contacts before writing. " +
-          "You can add notes, appointments and tasks; you cannot edit or delete records or send texts/emails. " +
+          "You can add notes, appointments and tasks, and update a contact's stage, tags and Background (update_contact); " +
+          "you cannot delete records or send texts/emails. " +
           "Times are Pacific (America/Los_Angeles) unless an offset is given.",
       })
     }

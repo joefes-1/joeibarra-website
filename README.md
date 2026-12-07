@@ -55,8 +55,9 @@ extend a page's 30 days.
   login step is the admin password (`netlify/functions/oauth.mts`, `netlify/lib/connector-auth.ts`).
   Tokens are stored hashed in the Blobs store `connector`; /admin has "Disconnect Claude".
 - Tools (`netlify/lib/fub-tools.ts`): find_contacts, get_contact, contact_properties, recent_activity,
-  my_tasks, my_appointments (read) and add_note, create_appointment, create_task (add only).
-  No editing, deleting or sending texts/emails. Times are Pacific.
+  my_tasks, my_appointments (read); add_note, create_appointment, create_task (add only); and
+  update_contact (stage, add/remove tags, Background; only the fields passed change, Background appends
+  unless told to replace). No deleting or sending texts/emails. Times are Pacific.
 - Needs `FUB_API_KEY` in Netlify env (Functions scope). Optional `FUB_SYSTEM`/`FUB_SYSTEM_KEY`.
 - Tests: `node tests/connector/run.mjs` (also run by `python3 tests/run.py`).
 
