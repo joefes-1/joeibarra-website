@@ -622,9 +622,27 @@
    "title": "A few multi-unit homes worth a look",
    "created": "2026-11-04",
    "date": null,
-   "lastAdded": null,
-   "expires": "2026-12-04",
+   "lastAdded": "2026-12-08T17:45",
+   "expires": "2027-01-07",
    "listings": [
+    {
+     "id": "OC26180536",
+     "address": "512 S Maple",
+     "city": "Santa Ana, CA 92701",
+     "price": 829999,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/536/OC26180536_0.jpg",
+     "added": "2026-12-08T17:45",
+     "time": null
+    },
+    {
+     "id": "OC26236362",
+     "address": "13451 Ashwood",
+     "city": "Garden Grove, CA 92843",
+     "price": 1080000,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/362/OC26236362_0.jpg",
+     "added": "2026-12-08T17:45",
+     "time": null
+    },
     {
      "id": "OC25071960",
      "address": "408 S Flower Street",
