@@ -339,6 +339,22 @@ async def tours(browser, base):
         else:
             check(u and 'origin=' not in u and '1%20Stop%20Rd' in u, f'location blocked: plain link still opens ({u})')
         await ctx.close()
+    print('Whole route: Google or Apple Maps, starting from where the person is')
+    for kind, start in [('google', 'origin=33.659500,-117.998800'), ('apple-route', 'source=33.659500,-117.998800')]:
+        ctx = await browser.new_context(viewport={'width': 390, 'height': 844}, geolocation={'latitude': 33.6595, 'longitude': -117.9988}, permissions=['geolocation'])
+        urls = []
+        ctx.on('request', lambda r: urls.append(r.url) if ('google.com/maps' in r.url or 'maps.apple.com' in r.url) else None)
+        await ctx.route('**/api/reactions**', FakeApi().handle)
+        await ctx.route(lambda u: not u.startswith(base), lambda r: r.abort())
+        p = await ctx.new_page()
+        await p.clock.set_fixed_time(dt.datetime(2026, 10, 17, 9, 0))
+        await p.goto(base + '/tests/fixtures/tour.html'); await p.wait_for_timeout(300)
+        await p.click('.route-pick summary'); await p.wait_for_timeout(100)
+        await p.click(f'.route-pick a[data-map={kind}]'); await p.wait_for_timeout(1500)
+        u = urls[-1] if urls else ''
+        multi = ('waypoints=' in u) if kind == 'google' else (u.count('waypoint=') >= 2 and 'maps.apple.com/directions' in u)
+        check(start in u and multi, f'whole route ({kind}) starts at the current location and keeps every stop: {u}')
+        await ctx.close()
     p = await open_page(browser, base, '/tests/fixtures/tour-nodate.html')
     check(await p.evaluate("!document.querySelector('.cal-pick')"), 'no calendar button on a tour with no date')
     await p.context.close()

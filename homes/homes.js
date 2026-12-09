@@ -157,7 +157,9 @@
   // app picks the start itself. The new tab is opened right away so popup blockers don't stop it.
   function withOrigin(href, kind, lat, lng){
     var o = lat.toFixed(6) + ',' + lng.toFixed(6);
-    return kind === 'apple' ? href + '&saddr=' + o : href + '&origin=' + o;
+    if(kind === 'apple') return href + '&saddr=' + o;
+    if(kind === 'apple-route') return href + '&source=' + o;
+    return href + '&origin=' + o;
   }
   function initMapLinks(){
     document.addEventListener('click', function(e){
@@ -344,7 +346,14 @@
     var routeAll = '', route = '';
     if(TOUR && homes.length > 1){
       var last = fullAddress(homes[homes.length - 1]), way = homes.slice(0, -1).map(fullAddress).join('|');
-      route = '<a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=' + enc(last) + '&waypoints=' + enc(way) + '&travelmode=driving" target="_blank" rel="noopener">' + ICON.route + 'See the whole route</a>';
+      // Whole route, in tour order, starting from where the person is when they tap (fresh location, same as
+      // the per-stop buttons). Google takes the stops as waypoints; Apple uses its multistop directions URL.
+      var gRoute = 'https://www.google.com/maps/dir/?api=1&destination=' + enc(last) + '&waypoints=' + enc(way) + '&travelmode=driving';
+      var aRoute = 'https://maps.apple.com/directions?destination=' + enc(last) +
+        homes.slice(0, -1).map(function(h){ return '&waypoint=' + enc(fullAddress(h)); }).join('') + '&mode=driving';
+      route = '<details class="route-pick"><summary class="btn btn-ghost">' + ICON.route + 'See the whole route</summary><div class="cal-menu">' +
+        '<a class="btn btn-ghost" data-map="google" href="' + gRoute + '" target="_blank" rel="noopener">' + ICON.pin + 'Google Maps</a>' +
+        '<a class="btn btn-ghost" data-map="apple-route" href="' + aRoute + '" target="_blank" rel="noopener">' + ICON.pin + 'Apple Maps</a></div></details>';
     }
     if(route || HOMES_LINK) routeAll = '<div class="route-all">' + route + homesButton() + '</div>';
     return '<section class="intro"><div class="wrap">' +
