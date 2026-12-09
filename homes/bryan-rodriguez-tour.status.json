@@ -1,16 +1,23 @@
 {
  "page": "bryan-rodriguez-tour",
  "client": "Bryan",
- "date": "2026-12-02",
- "confirmed": true,
+ "date": "2026-12-12",
+ "confirmed": false,
  "cancelled": false,
  "stops": [
   {
    "num": 1,
-   "address": "13656 Red Hill Ave",
+   "address": "12700 Newport Ave, Unit 46",
    "city": "Tustin, CA 92780",
-   "mls": "IG26215585",
-   "time": "12:30"
+   "mls": "PW26207037",
+   "time": "10:00"
+  },
+  {
+   "num": 2,
+   "address": "15732 S B St, Unit A",
+   "city": "Tustin, CA 92780",
+   "mls": "LG26137643",
+   "time": "10:45"
   }
  ]
 }
