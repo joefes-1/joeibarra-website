@@ -1,6 +1,119 @@
 {
  "pages": [
   {
+   "page": "alvin-lao",
+   "path": "/homes/alvin-lao",
+   "mode": "showcase",
+   "client": "Alvin",
+   "fubId": 7926,
+   "title": "Condos and townhomes in Irvine",
+   "created": "2026-12-09",
+   "date": null,
+   "lastAdded": null,
+   "expires": "2027-01-08",
+   "listings": [
+    {
+     "id": "OC26217722",
+     "address": "87 Canal",
+     "city": "Irvine, CA 92620",
+     "price": 1098000,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/722/OC26217722_0.jpg",
+     "added": null,
+     "time": null
+    },
+    {
+     "id": "OC26203325",
+     "address": "51 Regal",
+     "city": "Irvine, CA 92620",
+     "price": 1100000,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/325/OC26203325_0.jpg",
+     "added": null,
+     "time": null
+    },
+    {
+     "id": "OC26196704",
+     "address": "102 Mission",
+     "city": "Irvine, CA 92620",
+     "price": 1288000,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/704/OC26196704_0.jpg",
+     "added": null,
+     "time": null
+    },
+    {
+     "id": "OC26170030",
+     "address": "94 Hedge Bloom",
+     "city": "Irvine, CA 92618",
+     "price": 1250000,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/030/OC26170030_0.jpg",
+     "added": null,
+     "time": null
+    },
+    {
+     "id": "WS26217328",
+     "address": "80 Strawberry",
+     "city": "Irvine, CA 92620",
+     "price": 1198000,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/328/WS26217328_0.jpg",
+     "added": null,
+     "time": null
+    },
+    {
+     "id": "NP26179827",
+     "address": "102 Painted Trellis",
+     "city": "Irvine, CA 92620",
+     "price": 1250000,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/827/NP26179827_0.jpg",
+     "added": null,
+     "time": null
+    },
+    {
+     "id": "PW26132111",
+     "address": "111 Tallowood",
+     "city": "Irvine, CA 92620",
+     "price": 1199000,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/111/PW26132111_0.jpg",
+     "added": null,
+     "time": null
+    },
+    {
+     "id": "OC26223173",
+     "address": "347 Novel",
+     "city": "Irvine, CA 92618",
+     "price": 1228000,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/173/OC26223173_0.jpg",
+     "added": null,
+     "time": null
+    },
+    {
+     "id": "TR26212378",
+     "address": "180 Follyhatch",
+     "city": "Irvine, CA 92618",
+     "price": 1225000,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/378/TR26212378_0.jpg",
+     "added": null,
+     "time": null
+    },
+    {
+     "id": "OC26232326",
+     "address": "905 Somerville",
+     "city": "Irvine, CA 92620",
+     "price": 1290000,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/326/OC26232326_0.jpg",
+     "added": null,
+     "time": null
+    },
+    {
+     "id": "OC26196860",
+     "address": "32 Spinnaker",
+     "city": "Irvine, CA 92614",
+     "price": 1258000,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/860/OC26196860_0.jpg",
+     "added": null,
+     "time": null
+    }
+   ]
+  },
+  {
    "page": "bryan-rodriguez-tour",
    "path": "/homes/bryan-rodriguez-tour",
    "mode": "tour",
