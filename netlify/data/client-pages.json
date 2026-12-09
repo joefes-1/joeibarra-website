@@ -29,6 +29,15 @@
      "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/643/LG26137643_0.jpg",
      "added": null,
      "time": "10:45"
+    },
+    {
+     "id": "OC26250186",
+     "address": "17222 Nisson Rd, Unit B",
+     "city": "Tustin, CA 92780",
+     "price": 699800,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/186/OC26250186_0.jpg",
+     "added": null,
+     "time": "11:20"
     }
    ]
   },
@@ -50,6 +59,15 @@
      "city": "Tustin, CA 92780",
      "price": 789900,
      "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/643/LG26137643_0.jpg",
+     "added": "2026-12-09T13:00",
+     "time": null
+    },
+    {
+     "id": "OC26250186",
+     "address": "17222 Nisson Rd, Unit B",
+     "city": "Tustin, CA 92780",
+     "price": 699800,
+     "photo": "https://ssl.cdn-redfin.com/photo/45/bigphoto/186/OC26250186_0.jpg",
      "added": "2026-12-09T13:00",
      "time": null
     },
